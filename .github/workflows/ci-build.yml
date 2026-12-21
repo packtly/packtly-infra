@@ -18,6 +18,12 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v7
 
+      - name: Configure private pipx directories
+        run: |
+          echo "PIPX_HOME=$RUNNER_TEMP/pipx" >> "$GITHUB_ENV"
+          echo "PIPX_BIN_DIR=$RUNNER_TEMP/pipx-bin" >> "$GITHUB_ENV"
+          echo "$RUNNER_TEMP/pipx-bin" >> "$GITHUB_PATH"
+
       - name: Set up Python
         uses: actions/setup-python@v7
         with:
